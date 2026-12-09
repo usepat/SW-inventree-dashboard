@@ -1,0 +1,1 @@
+recursive-include plugin_device_table/static *
