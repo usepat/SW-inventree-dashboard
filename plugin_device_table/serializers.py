@@ -8,36 +8,68 @@ Ref: https://www.django-rest-framework.org/api-guide/serializers/
 from rest_framework import serializers
 
 
-class ExampleSerializer(serializers.Serializer):
-    """Example serializer for the PluginDeviceTable plugin.
-
-    This simply demonstrates how to create a serializer,
-    with a few example fields of different types.
-    """
-
+class DeviceSerializer(serializers.Serializer):
     class Meta:
         """Meta options for this serializer."""
 
         fields = [
-            "random_text",
-            "part_count",
-            "today",
+            "device_snr",
+            "customer_ref",
+            "sales_order_ref",
+            "firmware_boot",
+            "firmware_app",
+            "config",
         ]
 
-    random_text = serializers.CharField(
-        max_length=100,
+    device_snr = serializers.CharField(
+        max_length=32,
         required=True,
-        label="Random Text",
-        help_text="A text field containing randomly generated data.",
+        allow_null=False,
+        label="Device Serial Number",
+        help_text="A text field containing the device serial number",
     )
 
-    part_count = serializers.IntegerField(
-        label="Number of Parts",
-        help_text="Total number of parts in the InvenTree database.",
-    )
-
-    today = serializers.DateField(
+    sales_order_ref = serializers.CharField(
+        max_length=32,
         required=False,
-        label="Today",
-        help_text="The current date.",
+        allow_null=True,
+        default=None,
+        label="Sales order reference",
+        help_text="The sales order to what the device belongs to",
+    )
+
+    customer_ref = serializers.CharField(
+        max_length=32,
+        required=False,
+        allow_null=True,
+        default=None,
+        label="Customer reference",
+        help_text="The customer that purchased the device",
+    )
+
+    firmware_boot = serializers.CharField(
+        max_length=32,
+        required=False,
+        allow_null=True,
+        default=None,
+        label="Bootloader firmware",
+        help_text="Reference to the bootloader firmware that is flashed",
+    )
+
+    firmware_app = serializers.CharField(
+        max_length=32,
+        required=False,
+        allow_null=True,
+        default=None,
+        label="Application firmware",
+        help_text="Reference to the application firmware that is flashed",
+    )
+
+    config = serializers.CharField(
+        max_length=32,
+        required=False,
+        allow_null=True,
+        default=None,
+        label="Configuration file",
+        help_text="Link to the config file, that was used",
     )

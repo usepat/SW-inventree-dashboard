@@ -13,7 +13,7 @@ class PluginDeviceTable(UrlsMixin, UserInterfaceMixin, InvenTreePlugin):
     # Plugin metadata
     TITLE = "My Custom Plugin DeviceTable"
     NAME = "PluginDeviceTable"
-    SLUG = "my-custom-plugin-devicetable"
+    SLUG = "plugin-device-table"
     DESCRIPTION = "A table that lists all devices, their installed firmware and the corresponding client"
     VERSION = PLUGIN_VERSION
 
@@ -35,11 +35,10 @@ class PluginDeviceTable(UrlsMixin, UserInterfaceMixin, InvenTreePlugin):
         """Configure custom URL endpoints for this plugin."""
         from django.urls import path
 
-        from .views import ExampleView
+        from .views import DeviceListView
 
         return [
-            # Provide path to a simple custom view - replace this with your own views
-            path("example/", ExampleView.as_view(), name="example-view"),
+            path("devices/", DeviceListView.as_view(), name="device-list"),
         ]
 
     # User interface elements (from UserInterfaceMixin)
@@ -54,7 +53,7 @@ class PluginDeviceTable(UrlsMixin, UserInterfaceMixin, InvenTreePlugin):
         # Only display this panel for the 'part' target
         if context.get("target_model") == "part":
             panels.append({
-                "key": "my-custom-plugin-devicetable-panel",
+                "key": "plugin-device-table-panel",
                 "title": "My Custom Plugin DeviceTable",
                 "description": "Custom panel description",
                 "icon": "ti:mood-smile:outline",
@@ -79,7 +78,7 @@ class PluginDeviceTable(UrlsMixin, UserInterfaceMixin, InvenTreePlugin):
         items = []
 
         items.append({
-            "key": "my-custom-plugin-devicetable-dashboard",
+            "key": "plugin-device-table-dashboard",
             "title": "My Custom Plugin DeviceTable Dashboard Item",
             "description": "Custom dashboard item",
             "icon": "ti:dashboard:outline",

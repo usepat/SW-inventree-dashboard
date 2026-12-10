@@ -98,7 +98,7 @@ function PluginDeviceTablePanel({
     {
       queryKey: ['apiData', partId],
       queryFn: async () => {
-        const url = `/plugin/my-custom-plugin-devicetable/example/`;
+        const url = `/plugin/plugin-device-table/example/`;
 
         return context.api
           .get(url)
