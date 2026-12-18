@@ -29,5 +29,10 @@ Mit server verbinden: `ssh -p55522 <USER>@192.168.1.120`
 In `/volume1/docker/inventree` liegt alles für den SErver.
 `./build/DockerFile` enthält die Dockerfile, über die auch Plugins installiert werden. 
 Das Plugin muss auf github verfügbar sein. Da es von dort runtergezogen wird via pip install.
-SR muss, den Server neu starten, damit die neue Version des Plugins installiert wird.
-
+man braucht sudo Rechte um den server neu zu starten.
+```
+docker compose down
+```
+```
+docker compose up -d --build --force-recreate
+```

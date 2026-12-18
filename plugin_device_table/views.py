@@ -24,7 +24,7 @@ class DeviceListView(APIView):
             if template is None:
                 continue
 
-            if template.name == test_name:
+            if template.test_name == test_name:
                 value = result.value.strip() if result.value else None
                 return value or None
 
