@@ -23,6 +23,11 @@ A tableview. It should contain an entry for each device we have and give informa
 
 ## Misc
 
+- You have to run `npm run build`to create the static files.
 Mit VPN verbinden: `sudo openvpn --config ~/Documents/Arbeit/usePAT_OpenVPN.ovpn`
-Mit server verbinden: `ssh -p 55522 david-wild@192.168.1.120`
+Mit server verbinden: `ssh -p55522 <USER>@192.168.1.120`
+In `/volume1/docker/inventree` liegt alles für den SErver.
+`./build/DockerFile` enthält die Dockerfile, über die auch Plugins installiert werden. 
+Das Plugin muss auf github verfügbar sein. Da es von dort runtergezogen wird via pip install.
+SR muss, den Server neu starten, damit die neue Version des Plugins installiert wird.
 

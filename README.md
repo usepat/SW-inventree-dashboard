@@ -16,6 +16,12 @@ To install manually via the command line, run the following command:
 pip install inventree-plugin-device-table
 ```
 
+or from the github repo: 
+
+```bash 
+pip install git+https://github.com/usepat/SW-inventree-dashboard.git
+```
+
 ## Configuration
 
 ... todo ...
